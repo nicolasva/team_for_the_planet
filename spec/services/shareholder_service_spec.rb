@@ -119,7 +119,7 @@ RSpec.describe ShareholderService, type: :service do
     before do
       create(:share_purchase, :confirmed, shareholder: shareholder, quantity: 10, purchased_at: Date.new(2023, 1, 1))
       create(:share_purchase, :confirmed, shareholder: shareholder, quantity: 20, purchased_at: Date.new(2024, 6, 15))
-      create(:share_purchase, shareholder: shareholder, quantity: 30, status: :pending)
+      create(:share_purchase, shareholder: shareholder, quantity: 30, status: :pending, purchased_at: Date.new(2024, 3, 10))
     end
 
     it "returns correct statistics" do

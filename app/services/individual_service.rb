@@ -33,13 +33,30 @@ class IndividualService
     false
   end
 
-  # Liste tous les individus
+  # --- Méthodes de classe utilisant IndividualQuery ---
+
   def self.all
-    Individual.includes(:shareholder).all
+    IndividualQuery.all_with_shareholder_status
   end
 
-  # Trouve un individu par ID
   def self.find(id)
     Individual.find(id)
+  end
+
+  def self.search(term)
+    IndividualQuery.search(term)
+  end
+
+  def self.shareholders
+    IndividualQuery.shareholders_only
+  end
+
+  def self.non_shareholders
+    IndividualQuery.non_shareholders_only
+  end
+
+  # Retourne le query object pour des requêtes personnalisées
+  def self.query
+    IndividualQuery.new
   end
 end

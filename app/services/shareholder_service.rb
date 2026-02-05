@@ -45,23 +45,48 @@ class ShareholderService
     }
   end
 
-  # Liste tous les actionnaires
+  # --- Méthodes de classe utilisant ShareholderQuery ---
+
   def self.all
-    Shareholder.includes(:ownerable, :share_purchases).all
+    ShareholderQuery.all_with_associations
   end
 
-  # Trouve un actionnaire par ID
   def self.find(id)
     Shareholder.find(id)
   end
 
-  # Individus non encore actionnaires
-  def self.individuals_without_shareholder
-    Individual.left_joins(:shareholder).where(shareholders: { id: nil })
+  def self.individuals_only
+    ShareholderQuery.individuals_only
   end
 
-  # Entreprises non encore actionnaires
+  def self.companies_only
+    ShareholderQuery.companies_only
+  end
+
+  def self.top_shareholders(limit = 10)
+    ShareholderQuery.top_shareholders(limit)
+  end
+
+  def self.by_vintage_year(year)
+    ShareholderQuery.by_vintage_year(year)
+  end
+
+  def self.with_minimum_shares(minimum)
+    ShareholderQuery.with_minimum_shares(minimum)
+  end
+
+  # Individus non encore actionnaires (utilise IndividualQuery)
+  def self.individuals_without_shareholder
+    IndividualQuery.non_shareholders_only
+  end
+
+  # Entreprises non encore actionnaires (utilise CompanyQuery)
   def self.companies_without_shareholder
-    Company.left_joins(:shareholder).where(shareholders: { id: nil })
+    CompanyQuery.non_shareholders_only
+  end
+
+  # Retourne le query object pour des requêtes personnalisées
+  def self.query
+    ShareholderQuery.new
   end
 end

@@ -32,24 +32,39 @@ class SharePurchaseService
     @share_purchase
   end
 
-  # Confirme plusieurs achats en lot
-  def self.confirm_batch(purchases)
-    purchases.update_all(status: :confirmed)
+  # --- Méthodes de classe utilisant SharePurchaseQuery ---
+
+  def self.all
+    SharePurchaseQuery.all_with_shareholder
   end
 
-  # Trouve un achat par ID
   def self.find(id)
     SharePurchase.find(id)
   end
 
-  # Achats par année (pour badges millésimes)
-  def self.for_year(year)
-    SharePurchase.for_year(year)
+  def self.confirmed
+    SharePurchaseQuery.confirmed_only
   end
 
-  # Achats confirmés par année
+  def self.pending
+    SharePurchaseQuery.pending_only
+  end
+
+  def self.for_year(year)
+    SharePurchaseQuery.for_year(year)
+  end
+
   def self.confirmed_for_year(year)
-    SharePurchase.confirmed.for_year(year)
+    SharePurchaseQuery.confirmed_for_year(year)
+  end
+
+  def self.recent(limit = 10)
+    SharePurchaseQuery.recent(limit)
+  end
+
+  # Confirme plusieurs achats en lot
+  def self.confirm_batch(purchases)
+    purchases.update_all(status: :confirmed)
   end
 
   # Statistiques globales
@@ -58,8 +73,18 @@ class SharePurchaseService
       total_purchases: SharePurchase.count,
       confirmed_purchases: SharePurchase.confirmed.count,
       pending_purchases: SharePurchase.pending.count,
-      total_confirmed_shares: SharePurchase.confirmed.sum(:quantity),
-      total_pending_shares: SharePurchase.pending.sum(:quantity)
+      total_confirmed_shares: SharePurchaseQuery.total_confirmed_shares,
+      total_pending_shares: SharePurchaseQuery.total_pending_shares
     }
+  end
+
+  # Statistiques par année
+  def self.statistics_by_year
+    SharePurchaseQuery.statistics_by_year
+  end
+
+  # Retourne le query object pour des requêtes personnalisées
+  def self.query
+    SharePurchaseQuery.new
   end
 end

@@ -33,13 +33,30 @@ class CompanyService
     false
   end
 
-  # Liste toutes les entreprises
+  # --- Méthodes de classe utilisant CompanyQuery ---
+
   def self.all
-    Company.includes(:shareholder).all
+    CompanyQuery.all_with_shareholder_status
   end
 
-  # Trouve une entreprise par ID
   def self.find(id)
     Company.find(id)
+  end
+
+  def self.search(term)
+    CompanyQuery.search(term)
+  end
+
+  def self.shareholders
+    CompanyQuery.shareholders_only
+  end
+
+  def self.non_shareholders
+    CompanyQuery.non_shareholders_only
+  end
+
+  # Retourne le query object pour des requêtes personnalisées
+  def self.query
+    CompanyQuery.new
   end
 end
