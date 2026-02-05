@@ -1,0 +1,33 @@
+<%= form_with model: individual do |form| %>
+  <% if individual.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(individual.errors.count, "erreur") %> :</h2>
+      <ul>
+        <% individual.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :first_name, "Prénom" %>
+    <%= form.text_field :first_name, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :last_name, "Nom" %>
+    <%= form.text_field :last_name, required: true %>
+  </div>
+
+  <% if individual.new_record? && individual.shareholder.blank? %>
+    <div>
+      <%= check_box_tag :as_shareholder, "1", false %>
+      <%= label_tag :as_shareholder, "Créer comme actionnaire" %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.submit individual.persisted? ? "Mettre à jour" : "Créer" %>
+  </div>
+<% end %>

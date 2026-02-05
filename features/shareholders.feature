@@ -1,30 +1,28 @@
-# language: fr
+Feature: Shareholder management
+  As a system
+  I want to manage shareholders
+  So that I can track their shares
 
-Fonctionnalité: Gestion des actionnaires
-  En tant que système
-  Je veux gérer les actionnaires
-  Afin de suivre leurs parts sociales
+  Background:
+    Given an individual shareholder "Pierre" "Bernard"
 
-  Contexte:
-    Etant donné un actionnaire individu "Pierre" "Bernard"
+  Scenario: Display the name of an individual shareholder
+    Then the shareholder display name should be "Pierre Bernard"
 
-  Scénario: Afficher le nom d'un actionnaire individu
-    Alors le nom affiché de l'actionnaire doit être "Pierre Bernard"
+  Scenario: Display the name of a company shareholder
+    Given a company shareholder "EcoStart SAS"
+    Then the company shareholder display name should be "EcoStart SAS"
 
-  Scénario: Afficher le nom d'un actionnaire entreprise
-    Etant donné un actionnaire entreprise "EcoStart SAS"
-    Alors le nom affiché de l'actionnaire entreprise doit être "EcoStart SAS"
+  Scenario: Calculate the total confirmed shares
+    Given the shareholder has purchased 10 confirmed shares
+    And the shareholder has purchased 20 confirmed shares
+    And the shareholder has purchased 50 pending shares
+    Then the total confirmed shares should be 30
 
-  Scénario: Calculer le total des parts confirmées
-    Etant donné que l'actionnaire a acheté 10 parts confirmées
-    Et que l'actionnaire a acheté 20 parts confirmées
-    Et que l'actionnaire a acheté 50 parts en attente
-    Alors le total des parts confirmées doit être 30
+  Scenario: A shareholder without purchases has 0 confirmed shares
+    Then the total confirmed shares should be 0
 
-  Scénario: Un actionnaire sans achats a 0 parts confirmées
-    Alors le total des parts confirmées doit être 0
-
-  Scénario: Supprimer un actionnaire supprime ses achats
-    Etant donné que l'actionnaire a acheté 10 parts confirmées
-    Quand l'actionnaire est supprimé
-    Alors les achats de parts doivent être supprimés
+  Scenario: Deleting a shareholder deletes their purchases
+    Given the shareholder has purchased 10 confirmed shares
+    When the shareholder is deleted
+    Then the share purchases should be deleted

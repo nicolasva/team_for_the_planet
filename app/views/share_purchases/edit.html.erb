@@ -1,0 +1,7 @@
+<h1>Modifier l'achat de parts</h1>
+
+<p>Actionnaire : <strong><%= @share_purchase.shareholder.display_name %></strong></p>
+
+<%= render "form", share_purchase: @share_purchase, shareholder: @share_purchase.shareholder %>
+
+<%= link_to "Retour", @share_purchase.shareholder %>

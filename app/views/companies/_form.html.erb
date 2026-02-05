@@ -1,0 +1,28 @@
+<%= form_with model: company do |form| %>
+  <% if company.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(company.errors.count, "erreur") %> :</h2>
+      <ul>
+        <% company.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, "Raison sociale" %>
+    <%= form.text_field :name, required: true %>
+  </div>
+
+  <% if company.new_record? && company.shareholder.blank? %>
+    <div>
+      <%= check_box_tag :as_shareholder, "1", false %>
+      <%= label_tag :as_shareholder, "Créer comme actionnaire" %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.submit company.persisted? ? "Mettre à jour" : "Créer" %>
+  </div>
+<% end %>

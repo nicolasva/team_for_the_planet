@@ -1,0 +1,30 @@
+<h1>Actionnaires</h1>
+
+<%= link_to "Nouvel actionnaire", new_shareholder_path, class: "btn" %>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Type</th>
+      <th>Parts confirmées</th>
+      <th>Nombre d'achats</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @shareholders.each do |shareholder| %>
+      <tr>
+        <td><%= shareholder.display_name %></td>
+        <td><%= shareholder.ownerable_type == "Individual" ? "Individu" : "Entreprise" %></td>
+        <td><%= shareholder.total_confirmed_shares %></td>
+        <td><%= shareholder.share_purchases.size %></td>
+        <td>
+          <%= link_to "Voir", shareholder %>
+          <%= link_to "Nouvel achat", new_shareholder_share_purchase_path(shareholder) %>
+          <%= button_to "Supprimer", shareholder, method: :delete, data: { confirm: "Êtes-vous sûr ?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

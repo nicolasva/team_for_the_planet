@@ -1,0 +1,60 @@
+<h1>Actionnaire : <%= @shareholder.display_name %></h1>
+
+<dl>
+  <dt>Type</dt>
+  <dd><%= @shareholder.ownerable_type == "Individual" ? "Individu" : "Entreprise" %></dd>
+
+  <dt>Total parts confirmées</dt>
+  <dd><%= @shareholder.total_confirmed_shares %></dd>
+
+  <dt>Total parts en attente</dt>
+  <dd><%= @shareholder.share_purchases.pending.sum(:quantity) %></dd>
+
+  <dt>Membre depuis</dt>
+  <dd><%= l(@shareholder.created_at, format: :long) %></dd>
+</dl>
+
+<h2>Achats de parts</h2>
+
+<%= link_to "Nouvel achat", new_shareholder_share_purchase_path(@shareholder), class: "btn" %>
+
+<% if @share_purchases.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Date d'achat</th>
+        <th>Quantité</th>
+        <th>Statut</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @share_purchases.each do |purchase| %>
+        <tr>
+          <td><%= l(purchase.purchased_at) %></td>
+          <td><%= purchase.quantity %></td>
+          <td>
+            <% if purchase.confirmed? %>
+              <span style="color: green;">Confirmé</span>
+            <% else %>
+              <span style="color: orange;">En attente</span>
+            <% end %>
+          </td>
+          <td>
+            <%= link_to "Modifier", edit_share_purchase_path(purchase) %>
+            <% if purchase.pending? %>
+              <%= button_to "Confirmer", confirm_share_purchase_path(purchase), method: :patch %>
+            <% end %>
+            <%= button_to "Supprimer", share_purchase_path(purchase), method: :delete, data: { confirm: "Êtes-vous sûr ?" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>Aucun achat de parts pour le moment.</p>
+<% end %>
+
+<div>
+  <%= link_to "Retour aux actionnaires", shareholders_path %>
+</div>

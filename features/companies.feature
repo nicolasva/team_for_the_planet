@@ -1,20 +1,18 @@
-# language: fr
+Feature: Company management
+  As a system
+  I want to manage companies
+  So that they can become shareholders
 
-Fonctionnalité: Gestion des entreprises
-  En tant que système
-  Je veux gérer les personnes morales
-  Afin qu'elles puissent devenir actionnaires
+  Scenario: Create a valid company
+    Given a company with name "Acme Corp"
+    Then the company should be valid
 
-  Scénario: Créer une entreprise valide
-    Etant donné une entreprise avec le nom "Acme Corp"
-    Alors l'entreprise doit être valide
+  Scenario: A company without name is invalid
+    Given a company without name
+    Then the company should not be valid
+    And there should be an error on field "name"
 
-  Scénario: Une entreprise sans nom est invalide
-    Etant donné une entreprise sans nom
-    Alors l'entreprise ne doit pas être valide
-    Et il doit y avoir une erreur sur le champ "name"
-
-  Scénario: Une entreprise peut devenir actionnaire
-    Etant donné une entreprise "GreenTech SA" enregistrée
-    Quand cette entreprise devient actionnaire
-    Alors un actionnaire doit être créé pour cette entreprise
+  Scenario: A company can become a shareholder
+    Given a registered company "GreenTech SA"
+    When this company becomes a shareholder
+    Then a shareholder should be created for this company

@@ -1,0 +1,26 @@
+<h1>Entreprises</h1>
+
+<%= link_to "Nouvelle entreprise", new_company_path, class: "btn" %>
+
+<table>
+  <thead>
+    <tr>
+      <th>Raison sociale</th>
+      <th>Actionnaire</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @companies.each do |company| %>
+      <tr>
+        <td><%= company.name %></td>
+        <td><%= company.shareholder.present? ? "Oui" : "Non" %></td>
+        <td>
+          <%= link_to "Voir", company %>
+          <%= link_to "Modifier", edit_company_path(company) %>
+          <%= button_to "Supprimer", company, method: :delete, data: { confirm: "Êtes-vous sûr ?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

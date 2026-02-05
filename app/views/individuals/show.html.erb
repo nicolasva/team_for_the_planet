@@ -1,0 +1,27 @@
+<h1><%= @individual.full_name %></h1>
+
+<dl>
+  <dt>Prénom</dt>
+  <dd><%= @individual.first_name %></dd>
+
+  <dt>Nom</dt>
+  <dd><%= @individual.last_name %></dd>
+
+  <dt>Actionnaire</dt>
+  <dd>
+    <% if @individual.shareholder.present? %>
+      <%= link_to "Oui - Voir fiche actionnaire", @individual.shareholder %>
+    <% else %>
+      Non
+    <% end %>
+  </dd>
+
+  <dt>Créé le</dt>
+  <dd><%= l(@individual.created_at, format: :long) %></dd>
+</dl>
+
+<div>
+  <%= link_to "Modifier", edit_individual_path(@individual) %>
+  <%= link_to "Retour", individuals_path %>
+  <%= button_to "Supprimer", @individual, method: :delete, data: { confirm: "Êtes-vous sûr ?" } %>
+</div>

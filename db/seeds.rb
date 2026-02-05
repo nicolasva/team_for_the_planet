@@ -1,9 +1,20 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
+# frozen_string_literal: true
+
+# Seeds gérés par Seedbank
+# Les fichiers de seeds sont dans db/seeds/
 #
-# Example:
+# Commandes disponibles:
+#   rake db:seed                    # Exécute tous les seeds
+#   rake db:seed:individuals        # Exécute uniquement individuals
+#   rake db:seed:companies          # Exécute uniquement companies
+#   rake db:seed:shareholders       # Exécute shareholders (+ dépendances)
+#   rake db:seed:share_purchases    # Exécute share_purchases (+ dépendances)
 #
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Ordre d'exécution (géré par les dépendances):
+#   1. individuals
+#   2. companies
+#   3. shareholders (dépend de individuals, companies)
+#   4. share_purchases (dépend de shareholders)
+
+puts "Seedbank: Les seeds sont dans db/seeds/"
+puts "Utilisez 'rake -T db:seed' pour voir les tâches disponibles."

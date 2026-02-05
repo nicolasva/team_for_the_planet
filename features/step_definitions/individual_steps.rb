@@ -1,38 +1,38 @@
 # frozen_string_literal: true
 
-Etantdonné("un individu avec le prénom {string} et le nom {string}") do |first_name, last_name|
+Given("an individual with first name {string} and last name {string}") do |first_name, last_name|
   @individual = build(:individual, first_name: first_name, last_name: last_name)
 end
 
-Etantdonné("un individu sans prénom") do
+Given("an individual without first name") do
   @individual = build(:individual, first_name: nil)
 end
 
-Etantdonné("un individu sans nom") do
+Given("an individual without last name") do
   @individual = build(:individual, last_name: nil)
 end
 
-Etantdonné("un individu {string} {string} enregistré") do |first_name, last_name|
+Given("a registered individual {string} {string}") do |first_name, last_name|
   @individual = create(:individual, first_name: first_name, last_name: last_name)
 end
 
-Alors("l'individu doit être valide") do
+Then("the individual should be valid") do
   expect(@individual).to be_valid
 end
 
-Alors("l'individu ne doit pas être valide") do
+Then("the individual should not be valid") do
   expect(@individual).not_to be_valid
 end
 
-Alors("le nom complet doit être {string}") do |expected_name|
+Then("the full name should be {string}") do |expected_name|
   expect(@individual.full_name).to eq(expected_name)
 end
 
-Quand("cet individu devient actionnaire") do
+When("this individual becomes a shareholder") do
   @shareholder = create(:shareholder, ownerable: @individual)
 end
 
-Alors("un actionnaire doit être créé pour cet individu") do
+Then("a shareholder should be created for this individual") do
   expect(@individual.shareholder).to eq(@shareholder)
   expect(@shareholder.ownerable).to eq(@individual)
 end

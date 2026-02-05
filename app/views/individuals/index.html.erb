@@ -1,0 +1,28 @@
+<h1>Individus</h1>
+
+<%= link_to "Nouvel individu", new_individual_path, class: "btn" %>
+
+<table>
+  <thead>
+    <tr>
+      <th>Prénom</th>
+      <th>Nom</th>
+      <th>Actionnaire</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @individuals.each do |individual| %>
+      <tr>
+        <td><%= individual.first_name %></td>
+        <td><%= individual.last_name %></td>
+        <td><%= individual.shareholder.present? ? "Oui" : "Non" %></td>
+        <td>
+          <%= link_to "Voir", individual %>
+          <%= link_to "Modifier", edit_individual_path(individual) %>
+          <%= button_to "Supprimer", individual, method: :delete, data: { confirm: "Êtes-vous sûr ?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

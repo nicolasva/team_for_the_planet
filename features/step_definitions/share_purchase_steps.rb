@@ -1,60 +1,60 @@
 # frozen_string_literal: true
 
-Etantdonné("un actionnaire existant") do
+Given("an existing shareholder") do
   @shareholder = create(:shareholder)
 end
 
-Etantdonné("un achat de {int} parts en attente") do |quantity|
+Given("a pending purchase of {int} shares") do |quantity|
   @purchase = create(:share_purchase, shareholder: @shareholder, quantity: quantity, status: :pending)
 end
 
-Etantdonné("un achat effectué en {int}") do |year|
+Given("a purchase made in {int}") do |year|
   instance_variable_set("@purchase_#{year}",
     create(:share_purchase, shareholder: @shareholder, purchased_at: Date.new(year, 6, 15)))
 end
 
-Quand("un achat de {int} parts est effectué le {string}") do |quantity, date|
+When("a purchase of {int} shares is made on {string}") do |quantity, date|
   @purchase = build(:share_purchase, shareholder: @shareholder, quantity: quantity, purchased_at: Date.parse(date))
 end
 
-Quand("un achat sans quantité est effectué") do
+When("a purchase without quantity is made") do
   @purchase = build(:share_purchase, shareholder: @shareholder, quantity: nil)
 end
 
-Quand("un achat de {int} parts est effectué") do |quantity|
+When("a purchase of {int} shares is made") do |quantity|
   @purchase = build(:share_purchase, shareholder: @shareholder, quantity: quantity)
 end
 
-Quand("un achat de {int} parts est effectué sans date") do |quantity|
+When("a purchase of {int} shares is made without date") do |quantity|
   @purchase = build(:share_purchase, shareholder: @shareholder, quantity: quantity, purchased_at: nil)
 end
 
-Quand("l'achat est confirmé") do
+When("the purchase is confirmed") do
   @purchase.confirmed!
 end
 
-Quand("je filtre les achats de l'année {int}") do |year|
+When("I filter purchases for year {int}") do |year|
   @filtered_purchases = SharePurchase.for_year(year)
 end
 
-Alors("l'achat doit être valide") do
+Then("the purchase should be valid") do
   expect(@purchase).to be_valid
 end
 
-Alors("l'achat ne doit pas être valide") do
+Then("the purchase should not be valid") do
   expect(@purchase).not_to be_valid
 end
 
-Alors("l'achat doit être en attente par défaut") do
+Then("the purchase should be pending by default") do
   @purchase.save!
   expect(@purchase).to be_pending
 end
 
-Alors("l'achat doit avoir le statut confirmé") do
+Then("the purchase should have confirmed status") do
   expect(@purchase).to be_confirmed
 end
 
-Alors("je dois obtenir uniquement l'achat de {int}") do |year|
+Then("I should get only the {int} purchase") do |year|
   expected_purchase = instance_variable_get("@purchase_#{year}")
   expect(@filtered_purchases).to contain_exactly(expected_purchase)
 end

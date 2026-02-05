@@ -1,0 +1,31 @@
+<h1>Achat de parts #<%= @share_purchase.id %></h1>
+
+<dl>
+  <dt>Actionnaire</dt>
+  <dd><%= link_to @share_purchase.shareholder.display_name, @share_purchase.shareholder %></dd>
+
+  <dt>Date d'achat</dt>
+  <dd><%= l(@share_purchase.purchased_at) %></dd>
+
+  <dt>Quantité</dt>
+  <dd><%= @share_purchase.quantity %> parts</dd>
+
+  <dt>Statut</dt>
+  <dd>
+    <% if @share_purchase.confirmed? %>
+      <span style="color: green;">Confirmé</span>
+    <% else %>
+      <span style="color: orange;">En attente</span>
+      <%= button_to "Confirmer maintenant", confirm_share_purchase_path(@share_purchase), method: :patch %>
+    <% end %>
+  </dd>
+
+  <dt>Créé le</dt>
+  <dd><%= l(@share_purchase.created_at, format: :long) %></dd>
+</dl>
+
+<div>
+  <%= link_to "Modifier", edit_share_purchase_path(@share_purchase) %>
+  <%= link_to "Retour à l'actionnaire", @share_purchase.shareholder %>
+  <%= button_to "Supprimer", @share_purchase, method: :delete, data: { confirm: "Êtes-vous sûr ?" } %>
+</div>

@@ -1,0 +1,55 @@
+<h1>Nouvel actionnaire</h1>
+
+<p>Sélectionnez un individu ou une entreprise existante pour en faire un actionnaire.</p>
+
+<% if @individuals_without_shareholder.any? %>
+  <h2>Individus disponibles</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @individuals_without_shareholder.each do |individual| %>
+        <tr>
+          <td><%= individual.full_name %></td>
+          <td>
+            <%= button_to "Créer actionnaire", shareholders_path(individual_id: individual.id), method: :post %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>Tous les individus sont déjà actionnaires.</p>
+<% end %>
+
+<% if @companies_without_shareholder.any? %>
+  <h2>Entreprises disponibles</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Raison sociale</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @companies_without_shareholder.each do |company| %>
+        <tr>
+          <td><%= company.name %></td>
+          <td>
+            <%= button_to "Créer actionnaire", shareholders_path(company_id: company.id), method: :post %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>Toutes les entreprises sont déjà actionnaires.</p>
+<% end %>
+
+<div>
+  <%= link_to "Retour", shareholders_path %>
+</div>

@@ -1,0 +1,31 @@
+<%= form_with model: [shareholder, share_purchase], url: share_purchase.persisted? ? share_purchase_path(share_purchase) : shareholder_share_purchases_path(shareholder) do |form| %>
+  <% if share_purchase.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(share_purchase.errors.count, "erreur") %> :</h2>
+      <ul>
+        <% share_purchase.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :quantity, "Quantité de parts" %>
+    <%= form.number_field :quantity, min: 1, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :purchased_at, "Date d'achat" %>
+    <%= form.date_field :purchased_at, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :status, "Statut" %>
+    <%= form.select :status, SharePurchase.statuses.keys.map { |s| [s == "pending" ? "En attente" : "Confirmé", s] } %>
+  </div>
+
+  <div>
+    <%= form.submit share_purchase.persisted? ? "Mettre à jour" : "Créer" %>
+  </div>
+<% end %>
